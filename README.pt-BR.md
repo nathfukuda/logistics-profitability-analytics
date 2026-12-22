@@ -1,5 +1,11 @@
 # Logistics Profitability & Operational Analytics
 
+## Demonstração interativa
+
+[Acesse o dashboard interativo](https://vertice-logistics-analytics.streamlit.app)
+
+A demonstração pública utiliza dados analíticos previamente processados e não depende de uma conexão com o banco de dados local.
+
 **Projeto de Business Analytics para análise de rentabilidade,
 eficiência operacional e apoio à tomada de decisão.**
 
