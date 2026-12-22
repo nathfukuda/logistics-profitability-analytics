@@ -1,0 +1,25 @@
+===== SIMULACAO DE ECONOMIA =====
+ reducao_pct | economia_anual | economia_mensal_media | nova_margem | nova_margem_pct 
+-------------+----------------+-----------------------+-------------+-----------------
+        0.00 |           0.00 |                  0.00 |  3311263.81 |           19.60
+        3.00 |      224584.12 |              18715.34 |  3535847.93 |           20.93
+        5.00 |      374306.87 |              31192.24 |  3685570.68 |           21.81
+        8.00 |      598891.00 |              49907.58 |  3910154.81 |           23.14
+       10.00 |      748613.74 |              62384.48 |  4059877.55 |           24.03
+(5 linhas)
+
+===== SIMULACAO DE RENEGOCIACAO =====
+     nome_empresa     | receita_atual | custo_atual | margem_atual | receita_alvo | incremento_receita | incremento_receita_pct 
+----------------------+---------------+-------------+--------------+--------------+--------------------+------------------------
+ Cliente Simulado 009 |      48233.09 |    49451.22 |     -1218.13 |     54945.80 |            6712.71 |                  13.92
+ Cliente Simulado 062 |      58876.77 |    58889.12 |       -12.35 |     65432.36 |            6555.59 |                  11.13
+(2 linhas)
+
+===== MARGENS NEGATIVAS POR STATUS =====
+  status_entrega  | entregas | deficitarias | percentual_deficitarias | soma_margens_negativas 
+------------------+----------+--------------+-------------------------+------------------------
+ NAO_ENTREGUE     |      588 |          588 |                  100.00 |             -270086.58
+ ENTREGUE_PARCIAL |     1478 |         1076 |                   72.80 |              -94245.25
+ ENTREGUE         |    27934 |         1647 |                    5.90 |              -47982.39
+(3 linhas)
+

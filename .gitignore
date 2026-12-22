@@ -1,0 +1,32 @@
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Credentials
+.env
+.env.*
+
+# macOS
+.DS_Store
+
+# Data files
+data/raw/*
+data/processed/*
+data/synthetic/*
+
+# Exceptions
+!**/.gitkeep
+
+
+# Local profiling and test logs
+reports/anp_data_profile.txt
+reports/test_results.txt
+
+# Local credentials and configuration
+.streamlit/secrets.toml
+*.bak
+
