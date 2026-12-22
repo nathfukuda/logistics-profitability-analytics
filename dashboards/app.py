@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from datetime import date
 
 import pandas as pd
@@ -144,6 +145,37 @@ def get_engine():
 @st.cache_data(ttl=120)
 def carregar_dados():
 
+    modo = os.getenv(
+        "DATA_SOURCE", "postgres"
+    ).lower()
+
+    if modo == "demo":
+
+        pasta = (
+            Path(__file__).resolve().parent
+            / "demo_data"
+        )
+
+        entregas = pd.read_parquet(
+            pasta / "entregas.parquet"
+        )
+
+        viagens = pd.read_parquet(
+            pasta / "viagens.parquet"
+        )
+
+        manutencoes = pd.read_parquet(
+            pasta / "manutencoes.parquet"
+        )
+
+        for df in [
+            entregas, viagens, manutencoes
+        ]:
+
+            df["data"] = pd.to_datetime(df["data"])
+
+        return entregas, viagens, manutencoes
+
     engine = get_engine()
 
     with engine.connect() as connection:
@@ -282,6 +314,12 @@ st.sidebar.caption(
 )
 
 st.title("Logistics Intelligence")
+
+if os.getenv("DATA_SOURCE", "postgres").lower() == "demo":
+
+    st.caption(
+        "Demonstração pública | Dados analíticos de 2025"
+    )
 st.caption(
     "Vértice Logistics | Rentabilidade e eficiência operacional"
 )

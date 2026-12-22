@@ -115,3 +115,23 @@ Generated data depends on the supplied ANP files,
 the random seeds and dependency versions.
 
 A fresh database is recommended for initial reproduction.
+
+## 13. Standalone Dashboard Demo
+
+The repository includes a fixed analytical snapshot
+in Parquet format for public demonstration purposes.
+
+The demo can be executed without PostgreSQL:
+
+    DATA_SOURCE=demo python -m streamlit run dashboards/app.py
+
+The snapshot can be regenerated from the local database:
+
+    python src/08_export_demo_data.py
+
+To execute the dashboard tests in demo mode:
+
+    DATA_SOURCE=demo python -m pytest tests/test_dashboard.py -v
+
+The public demo represents the 2025 analytical snapshot,
+not a live database connection.
